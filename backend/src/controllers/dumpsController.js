@@ -18,7 +18,14 @@ const storage = multer.diskStorage({
     },
     filename: (req, file, cb) => {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        cb(null, 'dump-' + uniqueSuffix + path.extname(file.originalname));
+        let ext = path.extname(file.originalname).toLowerCase();
+
+        // Fallback for blobs/camera photos which often lack extensions
+        if (!ext && file.mimetype.startsWith('image/')) {
+            ext = '.' + file.mimetype.split('/')[1].replace('jpeg', 'jpg');
+        }
+
+        cb(null, 'dump-' + uniqueSuffix + ext);
     }
 });
 
@@ -28,13 +35,16 @@ const upload = multer({
         fileSize: parseInt(process.env.MAX_FILE_SIZE) || 5242880 // 5MB
     },
     fileFilter: (req, file, cb) => {
-        const allowedTypes = /jpeg|jpg|png|webp/;
-        const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-        const mimetype = allowedTypes.test(file.mimetype);
+        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+        const allowedExtensions = /jpeg|jpg|png|webp/;
 
-        if (mimetype && extname) {
+        const mimetype = allowedMimeTypes.includes(file.mimetype);
+        const extname = allowedExtensions.test(path.extname(file.originalname).toLowerCase());
+
+        if (mimetype || extname) {
             return cb(null, true);
         }
+
         cb(new Error('Only image files are allowed!'));
     }
 });

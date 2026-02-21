@@ -16,12 +16,31 @@ const storage = multer.diskStorage({
     },
     filename: (req, file, cb) => {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        cb(null, 'recycle-' + uniqueSuffix + path.extname(file.originalname));
+        let ext = path.extname(file.originalname).toLowerCase();
+
+        if (!ext && file.mimetype.startsWith('image/')) {
+            ext = '.' + file.mimetype.split('/')[1].replace('jpeg', 'jpg');
+        }
+
+        cb(null, 'recycle-' + uniqueSuffix + ext);
     }
 });
 
 const upload = multer({
     storage: storage,
+    fileFilter: (req, file, cb) => {
+        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+        const allowedExtensions = /jpeg|jpg|png|webp/;
+
+        const mimetype = allowedMimeTypes.includes(file.mimetype);
+        const extname = allowedExtensions.test(path.extname(file.originalname).toLowerCase());
+
+        if (mimetype || extname) {
+            return cb(null, true);
+        }
+
+        cb(new Error('Only image files are allowed!'));
+    },
     limits: {
         fileSize: parseInt(process.env.MAX_FILE_SIZE) || 5242880
     }
