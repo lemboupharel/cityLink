@@ -24,6 +24,7 @@ CREATE TABLE dumps (
     confidence REAL,
     status VARCHAR(50) DEFAULT 'pending' CHECK (status IN ('pending', 'verified', 'cleaned')),
     verification_count INTEGER DEFAULT 1,
+    description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
