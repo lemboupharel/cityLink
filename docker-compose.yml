@@ -7,7 +7,7 @@ services:
     container_name: citylink_postgres
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-citylink_password}
+      POSTGRES_PASSWORD: citilink1234
       POSTGRES_DB: citylink
     volumes:
       - postgres_data:/var/lib/postgresql/data
