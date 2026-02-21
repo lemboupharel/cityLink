@@ -155,10 +155,10 @@ async def classify_waste(file: UploadFile = File(...)):
 if __name__ == "__main__":
     import uvicorn
     
-    # Bind to localhost only for security
+    # Bind to 0.0.0.0 to be accessible within Docker network
     uvicorn.run(
         app,
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=8001,
         log_level="info"
     )

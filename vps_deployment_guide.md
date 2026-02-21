@@ -95,15 +95,29 @@ sudo apt install certbot python3-certbot-nginx
 sudo certbot --nginx -d yourdomain.com
 ```
 
-## 5. Maintenance
+## 6. Troubleshooting
 
-### Viewing Logs
-```bash
-docker-compose logs -f backend
-```
+### "column does not exist" Error (PostgreSQL/Prisma Sync)
+If you get a `P2010` (column does not exist) error, your database schema might be out of sync.
 
-### Updating the App
+1. **Force add the missing column**:
+   ```bash
+   docker-compose exec -T postgres psql -U postgres -d citylink -c "ALTER TABLE dumps ADD COLUMN IF NOT EXISTS description TEXT;"
+   ```
+
+2. **Regenerate Prisma Client**:
+   Inside the `backend` container or on host:
+   ```bash
+   npx prisma generate
+   ```
+
+3. **Restart the containers**:
+   ```bash
+   docker-compose restart backend
+   ```
+
+### "module not found: form-data"
+Ensure you have pulled the latest `package.json` and rebuilt the image:
 ```bash
-git pull
-docker-compose up -d --build
+docker-compose up -d --build backend
 ```
