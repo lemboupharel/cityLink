@@ -23,76 +23,9 @@ services:
       timeout: 5s
       retries: 5
 
-  # AI Classification Service
-  ai_service:
-    build:
-      context: ./AI_model
-      dockerfile: Dockerfile
-    container_name: citylink_ai
-    environment:
-      - PYTHONUNBUFFERED=1
-    volumes:
-      - ./AI_model/weights:/app/weights
-    networks:
-      - citylink_network
-    ports:
-      - "8001:8001"
-    restart: unless-stopped
-    # Not exposed externally for security by default, but mapped for local hybrid development
-
-  # Backend API
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: citylink_backend
-    environment:
-      NODE_ENV: production
-      PORT: 3000
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: citylink
-      DB_USER: postgres
-      DB_PASSWORD: ${DB_PASSWORD:-citylink_password}
-      JWT_SECRET: ${JWT_SECRET:-change_this_in_production_very_long_secret}
-      JWT_EXPIRES_IN: 20y
-      AI_SERVICE_URL: http://ai_service:8001
-      UPLOAD_DIR: /app/uploads
-      MAX_FILE_SIZE: 5242880
-      CORS_ORIGIN: ${CORS_ORIGIN:-*}
-    volumes:
-      - uploads_data:/app/uploads
-    ports:
-      - "3000:3000"
-    networks:
-      - citylink_network
-    depends_on:
-      postgres:
-        condition: service_healthy
-      ai_service:
-        condition: service_started
-    restart: unless-stopped
-
-  # Nginx (optional, for production serving frontend)
-  # nginx:
-  #   image: nginx:alpine
-  #   container_name: citylink_nginx
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
-  #   volumes:
-  #     - ./frontend:/usr/share/nginx/html
-  #     - ./nginx.conf:/etc/nginx/nginx.conf
-  #   networks:
-  #     - citylink_network
-  #   depends_on:
-  #     - backend
-  #   restart: unless-stopped
-
 networks:
   citylink_network:
     driver: bridge
 
 volumes:
   postgres_data:
-  uploads_data:
