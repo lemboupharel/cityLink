@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - CityLink</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Floating Layer Filter */
+        .layer-toggle-btn {
+            position: absolute;
+            top: 75px;
+            right: 15px;
+            z-index: 1000;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .layer-panel {
+            position: absolute;
+            top: 75px;
+            right: 15px;
+            z-index: 1001;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 200px;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-glass);
+        }
+
+        .layer-panel.active {
+            display: block;
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .layer-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Custom Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .layer-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: var(--danger);
+        }
+
+        .orange {
+            background: var(--accent);
+        }
+
+        .yellow {
+            background: #fbbf24;
+        }
+
+        .green {
+            background: var(--secondary);
+        }
+
+        /* Routing Widget Styling */
+        .leaflet-routing-container,
+        .leaflet-routing-alt,
+        .leaflet-routing-alt h2,
+        .leaflet-routing-alt h3,
+        .leaflet-routing-alt table,
+        .leaflet-routing-alt p {
+            color: #000000 !important;
+        }
+
+        .leaflet-routing-container {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            padding: 10px;
+            border-radius: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Full Screen Modals for AI Features */
+        .feature-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-main);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .feature-container.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .feature-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-glass);
+            background: var(--bg-surface);
+        }
+
+        .close-feature {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Chat UI */
+        #chatMessages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .chat-suggestions {
+            padding: 0.5rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            background: var(--bg-main);
+        }
+
+        .suggestion-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* Scan UI */
+        #cameraContainer {
+            flex: 1;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #cameraPreview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scan-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-sizing: border-box;
+        }
+
+        .scan-action-bar {
+            padding: 2rem;
+            background: var(--bg-surface);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scan-btn-large {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            border: 5px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .scan-btn-large:active {
+            transform: scale(0.9);
+        }
+
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            animation: scanMove 2s infinite linear;
+            display: none;
+        }
+
+        @keyframes scanMove {
+            0% {
+                top: 0;
+            }
+
+            50% {
+                top: 100%;
+            }
+
+            100% {
+                top: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div style="font-weight: 800; font-size: 1.25rem; color: var(--primary);">CityLink</div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;" id="userProfileBtn">
+                <span id="usernameDisplay" style="font-size: 0.9rem; font-weight: 600;">Loading...</span>
+                <div
+                    style="width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">
+                    U</div>
+            </div>
+        </header>
+
+        <!-- Main Map Area -->
+        <main class="main-content">
+            <div id="map"></div>
+
+            <button class="layer-toggle-btn" id="openLayersBtn">
+                <span>☰</span>
+            </button>
+
+            <div class="layer-panel" id="layerPanel">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                    <span style="font-weight: 700; font-size: 0.9rem;">Map Layers</span>
+                    <button id="closeLayersBtn"
+                        style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px;">&times;</button>
+                </div>
+                <div class="layer-item">
+                    <span class="layer-label"><span class="dot red"></span> Dumps</span>
+                    <label class="switch"><input type="checkbox" id="toggleDumps" checked><span
+                            class="slider"></span></label>
+                </div>
+                <div class="layer-item">
+                    <span class="layer-label"><span class="dot orange"></span> Tanks</span>
+                    <label class="switch"><input type="checkbox" id="toggleTanks" checked><span
+                            class="slider"></span></label>
+                </div>
+                <div class="layer-item">
+                    <span class="layer-label"><span class="dot yellow"></span> Recyclables</span>
+                    <label class="switch"><input type="checkbox" id="toggleRecyclables" checked><span
+                            class="slider"></span></label>
+                </div>
+                <div class="layer-item">
+                    <span class="layer-label"><span class="dot green"></span> Agencies</span>
+                    <label class="switch"><input type="checkbox" id="toggleAgencies" checked><span
+                            class="slider"></span></label>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Action Bar -->
+        <footer class="bottom-bar">
+            <button class="nav-item" id="navReportBtn">
+                <span class="icon">➕</span>
+                <span>Report</span>
+            </button>
+            <button class="nav-item" id="navScanBtn">
+                <span class="icon">📷</span>
+                <span>Scan</span>
+            </button>
+            <button class="nav-item" id="navRecycleBtn">
+                <span class="icon">♻️</span>
+                <span>Recycle</span>
+            </button>
+            <button class="nav-item" id="navChatBtn">
+                <span class="icon">💬</span>
+                <span>Chat</span>
+            </button>
+            <button class="nav-item" id="navProfileBtn">
+                <span class="icon">👤</span>
+                <span>Profile</span>
+            </button>
+        </footer>
+
+        <!-- AI Chat Feature -->
+        <div class="feature-container" id="chatContainer">
+            <div class="feature-header">
+                <div style="font-weight: 700;">Eco-Assistant 🤖</div>
+                <button class="close-feature" id="closeChat">&times;</button>
+            </div>
+            <div class="chat-suggestions">
+                <button class="suggestion-btn">How to sort plastic?</button>
+                <button class="suggestion-btn">Why recycling matters?</button>
+                <button class="suggestion-btn">Reduce waste at home</button>
+                <button class="suggestion-btn">Teach children</button>
+            </div>
+            <div id="chatMessages">
+                <div class="message ai">Hello! I'm your CityLink Eco-Assistant. How can I help you today? 👋</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about environment..."
+                    style="flex: 1; background: var(--bg-main); border: 1px solid var(--border-glass); border-radius: 8px; padding: 0.75rem; color: white;">
+                <button class="btn btn-primary" id="sendChatBtn" style="padding: 0 1.5rem;">Send</button>
+            </div>
+        </div>
+
+        <!-- Auto Scan Feature -->
+        <div class="feature-container" id="scanContainer">
+            <div class="feature-header">
+                <div style="font-weight: 700;">Auto Scan Waste 📷</div>
+                <button class="close-feature" id="closeScan">&times;</button>
+            </div>
+            <div id="cameraContainer">
+                <video id="cameraPreview" autoplay playsinline></video>
+                <div class="scan-overlay"></div>
+                <div class="scanning-line" id="scanningLine"></div>
+            </div>
+            <div class="scan-action-bar">
+                <button class="scan-btn-large" id="captureBtn"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals & Bottom Sheets -->
+    <div class="modal-overlay" id="sheetOverlay">
+        <div class="bottom-sheet" id="mainBottomSheet">
+            <div class="sheet-handle"></div>
+            <div id="sheetContent">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet & JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/layers.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/recyclables.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/scan.js"></script>
+</body>
+
+</html>

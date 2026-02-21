@@ -1,0 +1,213 @@
+### CityLink API Test Suite
+@baseUrl = http://localhost:3000/api
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsInVzZXJuYW1lIjoidGVzdGVyX2ZpbmFsIiwicm9sZSI6ImNpdGl6ZW4iLCJpYXQiOjE3NzE1MDM2NTksImV4cCI6MjQwMjY1NTY1OX0.RyevnKC2Q4qTdS84dxAF1m2urnP_bd6qSAuvyAx20zY
+
+### 1. Auth Endpoints
+
+# @name register
+POST {{baseUrl}/auth/register
+Content-Type: application/json
+
+{
+    "username": "tester123",
+    "pin": "1234"
+}
+
+###
+
+# @name login
+POST {{baseUrl}/auth/login
+Content-Type: application/json
+
+{
+    "username": "tester123",
+    "pin": "1234"
+}
+
+###
+
+# @name getProfile
+GET {{baseUrl}/auth/profile
+Authorization: Bearer {{authToken}}
+
+###
+
+### 2. Dumps Endpoints
+
+# @name getAllDumps
+GET {{baseUrl}/dumps
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getNearbyDumps
+GET {{baseUrl}/dumps/nearby?latitude=3.8480&longitude=11.5021&radius=5000
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name reportDump
+POST {{baseUrl}/dumps
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8500
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5100
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="dump.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/placeholder.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+# @name verifyDump
+POST {{baseUrl}/dumps/1/verify
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8505
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5105
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="verify.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/placeholder.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+### 3. Tanks Endpoints
+
+# @name getAllTanks
+GET {{baseUrl}/tanks
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getNearbyTanks
+GET {{baseUrl}/tanks/nearby?latitude=3.8480&longitude=11.5021
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name reportTank
+POST {{baseUrl}/tanks
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8600
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5200
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="tank_type"
+
+recyclable
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="fill_level"
+
+medium
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="tank.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/placeholder.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+# @name updateTankStatus
+PATCH {{baseUrl}/tanks/1/status
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "status": "serviced"
+}
+
+###
+
+### 4. Recyclables Endpoints
+
+# @name getRecyclables
+GET {{baseUrl}/recyclables?latitude=3.8480&longitude=11.5021
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name declareRecyclable
+POST {{baseUrl}/recyclables
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8700
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5300
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="description"
+
+Plastic bottles batch
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="category"
+
+plastic
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="recycle.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/placeholder.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+# @name claimRecyclable
+POST {{baseUrl}/recyclables/1/claim
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name deliverRecyclable
+POST {{baseUrl}/recyclables/1/deliver
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name completeRecyclable
+POST {{baseUrl}/recyclables/1/complete
+Authorization: Bearer {{authToken}}
+
+###
+
+### 5. Agencies Endpoints
+
+# @name getAgencies
+GET {{baseUrl}/agencies
+Authorization: Bearer {{authToken}}
+
+###
+
+### 6. Health Check
+GET http://localhost:3000/health

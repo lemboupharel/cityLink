@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [postgis]
+}
+
+model User {
+  id                 Int                 @id @default(autoincrement())
+  username           String              @unique @db.VarChar(100)
+  pin_hash           String              @db.VarChar(255)
+  role               String              @default("citizen") @db.VarChar(50)
+  reputation         Int                 @default(0)
+  created_at         DateTime            @default(now()) @db.Timestamp(6)
+  dumps              Dump[]
+  verifications      DumpVerification[]
+  tanks              Tank[]
+  recyclables        Recyclable[]        @relation("UserRecyclables")
+  claimed_recyclables Recyclable[]       @relation("ClaimedRecyclables")
+  reputation_history ReputationHistory[]
+
+  @@map("users")
+  @@index([username], map: "idx_users_username")
+}
+
+model Dump {
+  id                 Int                @id @default(autoincrement())
+  user_id            Int?
+  user               User?               @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  location           Unsupported("geography(Point, 4326)")
+  image_url          String             @db.VarChar(500)
+  waste_type         String?            @db.VarChar(100)
+  confidence         Float?             @db.Real
+  status             String             @default("pending") @db.VarChar(50)
+  verification_count Int                @default(1)
+  created_at         DateTime           @default(now()) @db.Timestamp(6)
+  verifications      DumpVerification[]
+
+  @@index([status], map: "idx_dumps_status")
+  @@index([user_id], map: "idx_dumps_user_id")
+  @@map("dumps")
+}
+
+model DumpVerification {
+  id         Int                                   @id @default(autoincrement())
+  dump_id    Int?
+  dump       Dump?                                 @relation(fields: [dump_id], references: [id], onDelete: Cascade)
+  user_id    Int?
+  user       User?                                 @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  image_hash String                                @db.VarChar(64)
+  location   Unsupported("geography(Point, 4326)")
+  created_at DateTime                              @default(now()) @db.Timestamp(6)
+
+  @@unique([dump_id, user_id])
+  @@map("dump_verifications")
+}
+
+model Tank {
+  id         Int                                   @id @default(autoincrement())
+  user_id    Int?
+  user       User?                                 @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  location   Unsupported("geography(Point, 4326)")
+  image_url  String                                @db.VarChar(500)
+  tank_type  String?                               @db.VarChar(100)
+  fill_level String?                               @db.VarChar(50)
+  status     String                                @default("active") @db.VarChar(50)
+  created_at DateTime                              @default(now()) @db.Timestamp(6)
+
+  @@index([status], map: "idx_tanks_status")
+  @@map("tanks")
+}
+
+model Recyclable {
+  id           Int                                   @id @default(autoincrement())
+  user_id      Int?
+  user         User?                                 @relation("UserRecyclables", fields: [user_id], references: [id], onDelete: Cascade)
+  location     Unsupported("geography(Point, 4326)")
+  description  String                                @db.Text
+  image_url    String?                               @db.VarChar(500)
+  category     String?                               @db.VarChar(100)
+  status       String                                @default("open") @db.VarChar(50)
+  claimed_by   Int?
+  claimer      User?                                 @relation("ClaimedRecyclables", fields: [claimed_by], references: [id], onDelete: SetNull)
+  claimed_at   DateTime?                             @db.Timestamp(6)
+  delivered_at DateTime?                             @db.Timestamp(6)
+  created_at   DateTime                              @default(now()) @db.Timestamp(6)
+
+  @@index([status], map: "idx_recyclables_status")
+  @@index([claimed_by], map: "idx_recyclables_claimed_by")
+  @@map("recyclables")
+}
+
+model Agency {
+  id          Int                                   @id @default(autoincrement())
+  name        String                                @db.VarChar(200)
+  location    Unsupported("geography(Point, 4326)")
+  contact     String?                               @db.VarChar(200)
+  email       String?                               @db.VarChar(200)
+  phone       String?                               @db.VarChar(50)
+  agency_type String?                               @db.VarChar(100)
+  created_at  DateTime                              @default(now()) @db.Timestamp(6)
+
+  @@map("agencies")
+}
+
+model ReputationHistory {
+  id             Int      @id @default(autoincrement())
+  user_id        Int?
+  user           User?    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  action_type    String   @db.VarChar(100)
+  points         Int
+  reference_id   Int?
+  reference_type String?  @db.VarChar(50)
+  created_at     DateTime @default(now()) @db.Timestamp(6)
+
+  @@map("reputation_history")
+}
