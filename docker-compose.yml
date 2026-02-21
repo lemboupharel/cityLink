@@ -35,9 +35,10 @@ services:
       - ./AI_model/weights:/app/weights
     networks:
       - citylink_network
+    ports:
+      - "8001:8001"
     restart: unless-stopped
-    # Not exposed externally for security
-    # Only accessible by backend via network
+    # Not exposed externally for security by default, but mapped for local hybrid development
 
   # Backend API
   backend:
