@@ -3,14 +3,14 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
+# Copy source code (including prisma schema)
+COPY . .
+
+# Generate Prisma Client
+RUN npx prisma generate
 
 # Install dependencies
 RUN npm install --production
-
-# Copy source code
-COPY . .
 
 # Create uploads directory
 RUN mkdir -p uploads

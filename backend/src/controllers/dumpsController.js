@@ -189,7 +189,7 @@ const verifyDump = async (req, res, next) => {
 
         const updatedDumpResult = await prisma.$queryRaw`
             SELECT id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude,
-                   image_url, waste_type, confidence, status, verification_count, created_at
+                   image_url, waste_type, confidence, status, verification_count, created_at, description
             FROM dumps WHERE id = ${dumpId}
         `;
 
@@ -216,7 +216,7 @@ const getDumps = async (req, res, next) => {
 
         let query = `
             SELECT id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude,
-                   image_url, waste_type, confidence, status, verification_count, created_at,
+                   image_url, waste_type, confidence, status, verification_count, created_at, description,
                    ST_Distance(location, ST_SetSRID(ST_Point($1, $2), 4326)::geography) as distance
             FROM dumps
             WHERE ST_DWithin(location, ST_SetSRID(ST_Point($1, $2), 4326)::geography, $3)
@@ -251,7 +251,7 @@ const getAllDumps = async (req, res, next) => {
 
         let query = `
             SELECT id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude,
-                   image_url, waste_type, confidence, status, verification_count, created_at
+                   image_url, waste_type, confidence, status, verification_count, created_at, description
             FROM dumps
         `;
 
