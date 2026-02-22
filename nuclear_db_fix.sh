@@ -5,9 +5,13 @@
 
 echo "🚀 Starting Nuclear DB Fix..."
 
-# 1. Force add description to dumps
-echo "📝 Adding 'description' column to 'dumps' table..."
-docker-compose exec -T postgres psql -U postgres -d citylink -c "ALTER TABLE dumps ADD COLUMN IF NOT EXISTS description TEXT;"
+# 1. Force add description to dumps and update role constraints
+echo "📝 Updating database schema (description column and role constraints)..."
+docker-compose exec -T postgres psql -U postgres -d citylink -c "
+    ALTER TABLE dumps ADD COLUMN IF NOT EXISTS description TEXT;
+    ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+    ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('citizen', 'scrap_dealer', 'sanitation_service', 'admin'));
+"
 
 # 2. Ensure PostGIS is enabled (just in case)
 echo "🌍 Ensuring PostGIS is active..."

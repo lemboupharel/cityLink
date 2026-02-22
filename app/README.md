@@ -1,38 +1,17 @@
-# CityLink Mobile App
+# webview_app
 
-Flutter WebView wrapper for the CityLink web application.
+A new Flutter project.
 
-## Setup
+## Getting Started
 
-1. Install Flutter SDK
-2. Run `flutter pub get`
-3. Update the `webUrl` in `lib/main.dart` to your production URL
-4. Run the app:
+This project is a starting point for a Flutter application.
 
-```bash
-flutter run
-```
+A few resources to get you started if this is your first Flutter project:
 
-## Build
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
-### Android
-```bash
-flutter build apk --release
-```
-
-### iOS
-```bash
-flutter build ios --release
-```
-
-## Configuration
-
-The app is a simple WebView wrapper with:
-- JavaScript enabled
-- DOM storage enabled
-- No business logic (all logic in web app)
-- Loading indicator
-
-**Important:** Update the URL in `lib/main.dart` before deployment:
-- Local testing (Android emulator): `http://10.0.2.2:3000`
-- Production: `https://your-domain.com`
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
