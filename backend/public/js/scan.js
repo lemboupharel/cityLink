@@ -19,7 +19,7 @@ const AIScan = {
         this.cache.closeBtn.addEventListener('click', () => this.close());
     },
 
-    async open(onCaptureCallback = null, title = "Auto Scan Waste 📷") {
+    async open(onCaptureCallback = null, title = "Scan Waste") {
         this.onCapture = onCaptureCallback;
         if (this.cache.headerTitle) this.cache.headerTitle.textContent = title;
         this.cache.container.classList.add('active');
@@ -97,22 +97,22 @@ const AIScan = {
         const html = `
             <div style="text-align: center; padding: 1rem;">
                 <h3 style="margin-bottom: 1.5rem;">Scan Result</h3>
-                <img src="${imageSrc}" style="width: 100%; border-radius: 12px; margin-bottom: 2rem; border: 2px solid var(--primary);">
+                <img src="${imageSrc}" style="width: 100%; border-radius: 12px; margin-bottom: 2rem; border: 2px solid var(--color-primary);">
                 
-                <div style="background: var(--bg-surface); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-glass); text-align: left; margin-bottom: 2rem;">
+                <div style="background: var(--bg-surface); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--color-border); text-align: left; margin-bottom: 2rem;">
                     <div style="margin-bottom: 1.5rem;">
                         <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 700;">Detection</span>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">${data.waste_type}</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary);">${data.waste_type || 'Unknown'}</div>
                     </div>
                     
                     <div style="margin-bottom: 1.5rem;">
                         <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 700;">Confidence</span>
-                        <div style="font-weight: 700;">${(data.confidence * 100).toFixed(0)}%</div>
+                        <div style="font-weight: 700;">${data.confidence != null ? (data.confidence * 100).toFixed(0) : 0}%</div>
                     </div>
 
                     <div>
                         <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 700;">Recycling Tip</span>
-                        <p style="color: var(--text-muted); line-height: 1.5;">${data.recycling_tip}</p>
+                        <p style="color: var(--text-muted); line-height: 1.5;">${data.recycling_tip || 'Check local recycling guidelines for this item.'}</p>
                     </div>
                 </div>
 

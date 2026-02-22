@@ -12,6 +12,14 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/design-system.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
@@ -90,7 +98,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: #334155;
+            background-color: var(--bg-muted);
             transition: .4s;
             border-radius: 24px;
         }
@@ -145,25 +153,7 @@
             background: var(--secondary);
         }
 
-        /* Routing Widget Styling */
-        .leaflet-routing-container,
-        .leaflet-routing-alt,
-        .leaflet-routing-alt h2,
-        .leaflet-routing-alt h3,
-        .leaflet-routing-alt table,
-        .leaflet-routing-alt p {
-            color: #000000 !important;
-        }
-
-        .leaflet-routing-container {
-            background-color: rgba(255, 255, 255, 0.9) !important;
-            padding: 10px;
-            border-radius: 8px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Full Screen Modals for AI Features */
+        /* Feature container */
         .feature-container {
             position: fixed;
             top: 0;
@@ -196,7 +186,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-default);
             background: var(--bg-surface);
         }
 
@@ -204,8 +194,20 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 24px;
+            font-size: 22px;
             cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .close-feature:hover {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
         }
 
         /* Chat UI */
@@ -216,34 +218,39 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            background: var(--bg-main);
         }
 
         .message {
             max-width: 80%;
-            padding: 0.8rem 1rem;
-            border-radius: 12px;
-            font-size: 14px;
-            line-height: 1.5;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            line-height: 1.6;
         }
 
         .message.ai {
             align-self: flex-start;
             background: var(--bg-surface);
-            border: 1px solid var(--border-glass);
+            border: 1px solid var(--border-default);
+            color: var(--text-primary);
+            border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+            box-shadow: var(--shadow-xs);
         }
 
         .message.user {
             align-self: flex-end;
-            background: var(--primary);
+            background: var(--color-primary);
             color: white;
+            border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
         }
 
         .chat-input-container {
-            padding: 1rem;
+            padding: 0.75rem 1rem;
             display: flex;
             gap: 0.5rem;
             background: var(--bg-surface);
-            border-top: 1px solid var(--border-glass);
+            border-top: 1px solid var(--border-default);
         }
 
         .chat-suggestions {
@@ -252,24 +259,33 @@
             gap: 0.5rem;
             overflow-x: auto;
             white-space: nowrap;
-            background: var(--bg-main);
+            background: var(--bg-subtle);
+            scrollbar-width: none;
         }
 
         .suggestion-btn {
             background: var(--bg-surface);
-            border: 1px solid var(--border-glass);
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
+            border: 1.5px solid var(--border-default);
+            padding: 0.4rem 0.9rem;
+            border-radius: var(--radius-full);
             font-size: 12px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .suggestion-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
         }
 
         /* Scan UI */
         #cameraContainer {
             flex: 1;
             position: relative;
-            background: #000;
+            background: #111;
             overflow: hidden;
         }
 
@@ -286,26 +302,26 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            box-sizing: border-box;
         }
 
         .scan-action-bar {
-            padding: 2rem;
+            padding: 1.5rem 2rem;
             background: var(--bg-surface);
             display: flex;
             justify-content: center;
             align-items: center;
+            border-top: 1px solid var(--border-default);
         }
 
         .scan-btn-large {
-            width: 70px;
-            height: 70px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
-            background: white;
-            border: 5px solid rgba(0, 0, 0, 0.1);
+            background: var(--color-primary);
+            border: 5px solid rgba(11, 110, 79, 0.2);
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-primary);
+            transition: transform var(--transition-fast);
         }
 
         .scan-btn-large:active {
@@ -317,9 +333,9 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 2px;
-            background: var(--primary);
-            box-shadow: 0 0 15px var(--primary);
+            height: 3px;
+            background: var(--color-primary);
+            box-shadow: 0 0 15px var(--color-primary-light);
             animation: scanMove 2s infinite linear;
             display: none;
         }
@@ -337,6 +353,161 @@
                 top: 0;
             }
         }
+
+        /* Routing widget */
+        .leaflet-routing-container,
+        .leaflet-routing-alt,
+        .leaflet-routing-alt h2,
+        .leaflet-routing-alt h3,
+        .leaflet-routing-alt table,
+        .leaflet-routing-alt p {
+            color: #000 !important;
+        }
+
+        .leaflet-routing-container {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Layer panel */
+        .layer-toggle-btn {
+            position: absolute;
+            top: 75px;
+            right: 15px;
+            z-index: 1000;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-default);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all var(--transition-base);
+        }
+
+        .layer-toggle-btn:hover {
+            border-color: var(--color-primary);
+        }
+
+        .layer-panel {
+            position: absolute;
+            top: 75px;
+            right: 15px;
+            z-index: 1001;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            width: 210px;
+            display: none;
+            box-shadow: var(--shadow-lg);
+            border: 1.5px solid var(--border-default);
+        }
+
+        .layer-panel.active {
+            display: block;
+        }
+
+        .layer-panel h4 {
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.875rem;
+        }
+
+        .layer-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-muted);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--color-primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .layer-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: var(--color-danger);
+        }
+
+        .orange {
+            background: var(--color-accent);
+        }
+
+        .yellow {
+            background: var(--color-accent-light);
+        }
+
+        .green {
+            background: var(--color-success);
+        }
     </style>
 
 </head>
@@ -345,11 +516,14 @@
     <div class="app-container">
         <!-- Top Bar -->
         <header class="top-bar">
-            <div style="font-weight: 800; font-size: 1.25rem; color: var(--primary);">CityLink</div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;" id="userProfileBtn">
-                <span id="usernameDisplay" style="font-size: 0.9rem; font-weight: 600;">Loading...</span>
+            <div
+                style="font-weight: 800; font-size: 1.25rem; color: var(--color-primary); font-family: var(--font-display);">
+                CityLink</div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;" id="userProfileBtn">
+                <span id="usernameDisplay"
+                    style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary);">Loading...</span>
                 <div
-                    style="width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">
+                    style="width: 34px; height: 34px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; color: white; flex-shrink: 0;">
                     U</div>
             </div>
         </header>
@@ -385,41 +559,96 @@
                             class="slider"></span></label>
                 </div>
                 <div class="layer-item">
-                    <span class="layer-label"><span class="dot green"></span> Agencies</span>
-                    <label class="switch"><input type="checkbox" id="toggleAgencies" checked><span
+                    <span class="layer-label"><span class="dot yellow" style="background: #a855f7;"></span> Scrap
+                        Dealers</span>
+                    <label class="switch"><input type="checkbox" id="toggleScrapDealers" checked><span
                             class="slider"></span></label>
                 </div>
             </div>
         </main>
 
         <!-- Bottom Action Bar -->
-        <footer class="bottom-bar">
+        <footer class="bottom-bar" id="appBottomNav">
             <button class="nav-item" id="navReportBtn">
-                <span class="icon">➕</span>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="16" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                    </svg>
+                </span>
                 <span>Report</span>
             </button>
             <button class="nav-item" id="navScanBtn">
-                <span class="icon">📷</span>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                    </svg>
+                </span>
                 <span>Scan</span>
             </button>
             <button class="nav-item" id="navRecycleBtn">
-                <span class="icon">♻️</span>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10" />
+                        <polyline points="23 20 23 14 17 14" />
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" />
+                    </svg>
+                </span>
                 <span>Recycle</span>
             </button>
             <button class="nav-item" id="navChatBtn">
-                <span class="icon">💬</span>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </span>
                 <span>Chat</span>
             </button>
             <button class="nav-item" id="navProfileBtn">
-                <span class="icon">👤</span>
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </span>
                 <span>Profile</span>
             </button>
         </footer>
 
+        <!-- Professional Dashboards (Hidden by default) -->
+        <div class="feature-container" id="scrapDealerDashboard">
+            <div class="feature-header">
+                <div style="font-weight: 700;">Scrap Dealer Stats</div>
+                <button class="close-feature"
+                    onclick="document.getElementById('scrapDealerDashboard').classList.remove('active')">&times;</button>
+            </div>
+            <div id="scrapDealerStatsContent" style="padding: 1.5rem; overflow-y: auto; flex: 1;">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+        <div class="feature-container" id="sanitationDashboard">
+            <div class="feature-header">
+                <div style="font-weight: 700;">Sanitation Reports</div>
+                <button class="close-feature"
+                    onclick="document.getElementById('sanitationDashboard').classList.remove('active')">&times;</button>
+            </div>
+            <div id="sanitationStatsContent" style="padding: 1.5rem; overflow-y: auto; flex: 1;">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
         <!-- AI Chat Feature -->
         <div class="feature-container" id="chatContainer">
             <div class="feature-header">
-                <div style="font-weight: 700;">Eco-Assistant 🤖</div>
+                <div style="font-weight: 700;">Eco-Assistant</div>
                 <button class="close-feature" id="closeChat">&times;</button>
             </div>
             <div class="chat-suggestions">
@@ -429,11 +658,10 @@
                 <button class="suggestion-btn">Teach children</button>
             </div>
             <div id="chatMessages">
-                <div class="message ai">Hello! I'm your CityLink Eco-Assistant. How can I help you today? 👋</div>
+                <div class="message ai">Hello! I'm your CityLink Eco-Assistant. How can I help you today?</div>
             </div>
             <div class="chat-input-container">
-                <input type="text" id="chatInput" placeholder="Ask about environment..."
-                    style="flex: 1; background: var(--bg-main); border: 1px solid var(--border-glass); border-radius: 8px; padding: 0.75rem; color: white;">
+                <input type="text" id="chatInput" placeholder="Ask about environment...">
                 <button class="btn btn-primary" id="sendChatBtn" style="padding: 0 1.5rem;">Send</button>
             </div>
         </div>
@@ -441,7 +669,7 @@
         <!-- Auto Scan Feature -->
         <div class="feature-container" id="scanContainer">
             <div class="feature-header">
-                <div style="font-weight: 700;">Auto Scan Waste 📷</div>
+                <div style="font-weight: 700;">Scan Waste</div>
                 <button class="close-feature" id="closeScan">&times;</button>
             </div>
             <div id="cameraContainer">

@@ -12,7 +12,7 @@ const authRoutes = require('./routes/auth');
 const dumpsRoutes = require('./routes/dumps');
 const tanksRoutes = require('./routes/tanks');
 const recyclablesRoutes = require('./routes/recyclables');
-const agenciesRoutes = require('./routes/agencies');
+const professionalsRoutes = require('./routes/professionals');
 const proxyRoutes = require('./routes/proxy');
 const aiRoutes = require('./routes/ai');
 
@@ -71,7 +71,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/dumps', dumpsRoutes);
 app.use('/api/tanks', tanksRoutes);
 app.use('/api/recyclables', recyclablesRoutes);
-app.use('/api/agencies', agenciesRoutes);
+app.use('/api/professionals', professionalsRoutes);
 app.use('/api/proxy', proxyRoutes);
 app.use('/api/ai', aiRoutes);
 

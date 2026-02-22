@@ -6,7 +6,7 @@ const Reports = {
     currentBlob: null,
 
     init() {
-        document.getElementById('navReportBtn').addEventListener('click', () => this.showReportOptions());
+        document.getElementById('navReportBtn')?.addEventListener('click', () => this.showReportOptions());
     },
 
     showReportOptions() {
@@ -14,16 +14,20 @@ const Reports = {
             <h2 style="margin-bottom: 2rem; text-align: center;">What would you like to report?</h2>
             <div style="display: flex; flex-direction: column; gap: 1rem;">
                 <button class="btn btn-secondary" style="height: 100px; justify-content: flex-start; padding: 0 1.5rem;" id="btnDumpFlow">
-                    <span style="font-size: 32px; background: rgba(239, 68, 68, 0.1); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-right: 1rem;">🚨</span>
+                    <span style="font-size: 1.75rem; background: rgba(230, 57, 70, 0.1); width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); margin-right: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </span>
                     <div style="text-align: left;">
-                        <div style="font-weight: 700;">Illegal Dump</div>
+                        <div style="font-weight: 700; color: var(--text-primary);">Illegal Dump</div>
                         <div style="font-size: 12px; color: var(--text-muted);">Report accumulated waste in public space</div>
                     </div>
                 </button>
                 <button class="btn btn-secondary" style="height: 100px; justify-content: flex-start; padding: 0 1.5rem;" id="btnTankFlow">
-                    <span style="font-size: 32px; background: rgba(245, 158, 11, 0.1); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-right: 1rem;">🟠</span>
+                    <span style="font-size: 1.75rem; background: rgba(252, 121, 1, 0.1); width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); margin-right: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FC7901" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
                     <div style="text-align: left;">
-                        <div style="font-weight: 700;">Full Tank</div>
+                        <div style="font-weight: 700; color: var(--text-primary);">Full Tank</div>
                         <div style="font-size: 12px; color: var(--text-muted);">Report a collection bin that is full or overflowing</div>
                     </div>
                 </button>
@@ -44,13 +48,15 @@ const Reports = {
             <form id="dumpForm">
                 <div class="form-group">
                     <label>Capture Proof *</label>
-                    <div id="dumpImagePreview" style="width: 100%; height: 200px; background: rgba(0,0,0,0.2); border: 1px dashed var(--border-glass); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative;">
+                    <div id="dumpImagePreview" style="width: 100%; height: 200px; background: var(--bg-subtle); border: 2px dashed var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative;">
                         <span style="color: var(--text-muted); font-size: 14px;">No photo captured</span>
                     </div>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button type="button" class="btn btn-secondary" id="btnCaptureDump" style="flex: 1; border-color: var(--primary); color: var(--primary);">📷 Take Photo</button>
+                        <button type="button" class="btn btn-secondary" id="btnCaptureDump" style="flex: 1;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Take Photo
+                        </button>
                         <input type="file" id="dumpImage" accept="image/*" style="display: none;">
-                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.5rem;" onclick="document.getElementById('dumpImage').click()">📁 Gallery</button>
+                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.75rem;" onclick="document.getElementById('dumpImage').click()">Gallery</button>
                     </div>
                 </div>
 
@@ -82,19 +88,20 @@ const Reports = {
             
             <style>
                 .size-btn {
-                    padding: 1rem;
-                    background: rgba(255,255,255,0.05);
-                    border: 1px solid var(--border-glass);
-                    border-radius: 12px;
-                    text-align: center;
-                    font-weight: 700;
-                    cursor: pointer;
-                }
-                input[type="radio"]:checked + .size-btn {
-                    border-color: var(--primary);
-                    background: rgba(0, 132, 255, 0.1);
-                    color: var(--primary);
-                }
+                        padding: 1rem;
+                        background: var(--bg-subtle);
+                        border: 1.5px solid var(--color-border);
+                        border-radius: var(--radius-sm);
+                        text-align: center;
+                        font-weight: 700;
+                        cursor: pointer;
+                        color: var(--text-secondary);
+                    }
+                    input[type="radio"]:checked + .size-btn {
+                        border-color: var(--color-primary);
+                        background: rgba(11, 110, 79, 0.08);
+                        color: var(--color-primary);
+                    }
             </style>
         `;
         UI.openSheet(html);
@@ -107,7 +114,7 @@ const Reports = {
                 this.currentBlob = data.blob;
                 const preview = document.getElementById('dumpImagePreview');
                 preview.innerHTML = `<img src="${data.dataURL}" style="width: 100%; height: 100%; object-fit: cover;">`;
-            }, "Capture Illegal Dump 📷");
+            }, "Capture Illegal Dump");
         });
 
         // Gallery Sync
@@ -171,7 +178,7 @@ const Reports = {
             <form id="tankForm">
                 <div class="form-group">
                     <label>Severity</label>
-                    <select id="tankSeverity" style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass); border-radius: 12px; color: white; outline: none;">
+                    <select id="tankSeverity" class="form-control">
                         <option value="Near Full">Near Full</option>
                         <option value="Full" selected>Full</option>
                         <option value="Critical Overflow">Critical Overflow</option>
@@ -180,13 +187,15 @@ const Reports = {
 
                 <div class="form-group">
                     <label>Proof Photo *</label>
-                    <div id="tankImagePreview" style="width: 100%; height: 180px; background: rgba(0,0,0,0.2); border: 1px dashed var(--border-glass); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative;">
+                    <div id="tankImagePreview" style="width: 100%; height: 180px; background: var(--bg-subtle); border: 2px dashed var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative;">
                         <span style="color: var(--text-muted); font-size: 14px;">No photo captured</span>
                     </div>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button type="button" class="btn btn-secondary" id="btnCaptureTank" style="flex: 1; border-color: var(--primary); color: var(--primary);">📷 Take Photo</button>
+                        <button type="button" class="btn btn-secondary" id="btnCaptureTank" style="flex: 1;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Take Photo
+                        </button>
                         <input type="file" id="tankImage" accept="image/*" style="display: none;">
-                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.5rem;" onclick="document.getElementById('tankImage').click()">📁 Gallery</button>
+                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.75rem;" onclick="document.getElementById('tankImage').click()">Gallery</button>
                     </div>
                 </div>
 
@@ -203,7 +212,7 @@ const Reports = {
                 this.currentBlob = data.blob;
                 const preview = document.getElementById('tankImagePreview');
                 preview.innerHTML = `<img src="${data.dataURL}" style="width: 100%; height: 100%; object-fit: cover;">`;
-            }, "Capture Tank Status 📷");
+            }, "Capture Tank Status");
         });
 
         // Gallery Sync

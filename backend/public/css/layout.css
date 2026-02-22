@@ -1,38 +1,54 @@
+/* === Layout — uses design-system.css tokens === */
+
 .app-container {
     display: flex;
     flex-direction: column;
     height: 100vh;
     width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-main);
 }
 
+/* Top Bar */
 .top-bar {
     height: 60px;
     background: var(--bg-surface);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 1rem;
+    padding: 0 var(--space-4);
     z-index: 1000;
-    border-bottom: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-default);
+    box-shadow: var(--shadow-xs);
+    flex-shrink: 0;
 }
 
+/* Main Content */
 .main-content {
     flex: 1;
     position: relative;
     overflow: hidden;
+    background: var(--bg-main);
 }
 
+/* Bottom Navigation */
 .bottom-bar {
     height: 70px;
     background: var(--bg-surface);
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 0 0.5rem;
-    border-top: 1px solid var(--border-glass);
+    padding: 0 var(--space-4);
+    border-top: 1px solid var(--border-default);
     z-index: 1000;
+    flex-shrink: 0;
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.06);
 }
 
+/* Utility Classes */
 .flex {
     display: flex;
 }
@@ -49,6 +65,26 @@
     justify-content: center;
 }
 
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-2 {
+    gap: var(--space-2);
+}
+
+.gap-4 {
+    gap: var(--space-4);
+}
+
 .hidden {
     display: none !important;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.text-center {
+    text-align: center;
 }

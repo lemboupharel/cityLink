@@ -12,21 +12,51 @@ datasource db {
 }
 
 model User {
-  id                 Int                 @id @default(autoincrement())
-  username           String              @unique @db.VarChar(100)
-  pin_hash           String              @db.VarChar(255)
-  role               String              @default("citizen") @db.VarChar(50)
-  reputation         Int                 @default(0)
-  created_at         DateTime            @default(now()) @db.Timestamp(6)
-  dumps              Dump[]
-  verifications      DumpVerification[]
-  tanks              Tank[]
-  recyclables        Recyclable[]        @relation("UserRecyclables")
-  claimed_recyclables Recyclable[]       @relation("ClaimedRecyclables")
-  reputation_history ReputationHistory[]
+  id                  Int                 @id @default(autoincrement())
+  username            String              @unique @db.VarChar(100)
+  pin_hash            String              @db.VarChar(255)
+  role                String              @default("citizen") @db.VarChar(50)
+  reputation          Int                 @default(0)
+  created_at          DateTime            @default(now()) @db.Timestamp(6)
+  dumps               Dump[]
+  verifications       DumpVerification[]
+  tanks               Tank[]
+  recyclables         Recyclable[]        @relation("UserRecyclables")
+  claimed_recyclables Recyclable[]        @relation("ClaimedRecyclables")
+  reputation_history  ReputationHistory[]
+  scrap_dealer        ScrapDealer?
+  sanitation_service  SanitationService?
 
   @@map("users")
   @@index([username], map: "idx_users_username")
+}
+
+model ScrapDealer {
+  id            Int      @id @default(autoincrement())
+  user_id       Int      @unique
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  business_name String   @db.VarChar(200)
+  type          String   @default("individual") @db.VarChar(50) // individual, organization
+  waste_types   String[] // Array of categories
+  price_per_kg  Json?    // Mapping of category to price
+  location      Unsupported("geography(Point, 4326)")
+  whatsapp_number String? @db.VarChar(50)
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+
+  @@index([user_id], map: "idx_scrap_dealers_user_id")
+  @@map("scrap_dealers")
+}
+
+model SanitationService {
+  id                Int      @id @default(autoincrement())
+  user_id           Int      @unique
+  user              User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  organization_name String   @db.VarChar(200)
+  location          Unsupported("geography(Point, 4326)")
+  created_at        DateTime @default(now()) @db.Timestamp(6)
+
+  @@index([user_id], map: "idx_sanitation_services_user_id")
+  @@map("sanitation_services")
 }
 
 model Dump {
@@ -97,18 +127,6 @@ model Recyclable {
   @@map("recyclables")
 }
 
-model Agency {
-  id          Int                                   @id @default(autoincrement())
-  name        String                                @db.VarChar(200)
-  location    Unsupported("geography(Point, 4326)")
-  contact     String?                               @db.VarChar(200)
-  email       String?                               @db.VarChar(200)
-  phone       String?                               @db.VarChar(50)
-  agency_type String?                               @db.VarChar(100)
-  created_at  DateTime                              @default(now()) @db.Timestamp(6)
-
-  @@map("agencies")
-}
 
 model ReputationHistory {
   id             Int      @id @default(autoincrement())

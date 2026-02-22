@@ -196,17 +196,73 @@ const getAllTanks = async (req, res, next) => {
 const updateTankStatus = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const { status } = req.body;
+        const { status, fillLevel } = req.body;
 
-        const allowedStatuses = ['active', 'inactive', 'serviced'];
-        if (!allowedStatuses.includes(status)) {
-            return res.status(400).json({ error: 'Invalid status value.' });
+        const tankId = parseInt(id);
+        const updateData = {};
+
+        if (status) {
+            const allowedStatuses = ['active', 'inactive', 'serviced'];
+            if (!allowedStatuses.includes(status)) {
+                return res.status(400).json({ error: 'Invalid status value.' });
+            }
+            updateData.status = status;
         }
 
+        if (fillLevel) {
+            updateData.fill_level = fillLevel;
+            // If explicitly set to Empty, clear image_url as requested
+            if (fillLevel === 'Empty') {
+                updateData.image_url = '';
+            }
+        }
+
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({ error: 'No update data provided.' });
+        }
+
+        // We can use Prisma update instead of raw SQL for simplicity if possible, 
+        // but sticking to raw SQL to match the existing style and handle PostGIS if needed (though not needed for status update)
+
+        let query = 'UPDATE tanks SET ';
+        const setClauses = [];
+        const params = [];
+
+        Object.entries(updateData).forEach(([key, value], index) => {
+            setClauses.push(`${key} = $${index + 1}`);
+            params.push(value);
+        });
+
+        query += setClauses.join(', ');
+        query += ` WHERE id = $${params.length + 1} RETURNING id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude, image_url, tank_type, fill_level, status, created_at`;
+        params.push(tankId);
+
+        const updatedTankResult = await prisma.$queryRawUnsafe(query, ...params);
+
+        if (updatedTankResult.length === 0) {
+            return res.status(404).json({ error: 'Tank not found.' });
+        }
+
+        res.json({
+            message: 'Tank updated successfully',
+            tank: updatedTankResult[0]
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * Reset tank (emptied by sanitation service)
+ */
+const resetTank = async (req, res, next) => {
+    try {
+        const { id } = req.params;
         const tankId = parseInt(id);
 
         const updatedTankResult = await prisma.$queryRaw`
-            UPDATE tanks SET status = ${status}
+            UPDATE tanks 
+            SET status = 'active', fill_level = 'Empty', image_url = ''
             WHERE id = ${tankId}
             RETURNING id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude,
                       image_url, tank_type, fill_level, status, created_at
@@ -217,7 +273,7 @@ const updateTankStatus = async (req, res, next) => {
         }
 
         res.json({
-            message: 'Tank status updated',
+            message: 'Tank emptied successfully',
             tank: updatedTankResult[0]
         });
     } catch (error) {
@@ -230,5 +286,6 @@ module.exports = {
     getTanks,
     getAllTanks,
     updateTankStatus,
+    resetTank,
     upload
 };

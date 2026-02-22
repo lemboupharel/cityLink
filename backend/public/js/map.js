@@ -27,7 +27,7 @@ const MapEngine = {
     },
 
     initIcons() {
-        const types = ['dump', 'tank', 'recyclable', 'agency'];
+        const types = ['dump', 'tank', 'recyclable', 'agency', 'scrap_dealer'];
         types.forEach(type => {
             this.icons[type] = L.divIcon({
                 className: 'custom-marker',

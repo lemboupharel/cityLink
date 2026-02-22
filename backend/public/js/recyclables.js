@@ -6,7 +6,7 @@ const Recyclables = {
     currentBlob: null,
 
     init() {
-        document.getElementById('navRecycleBtn').addEventListener('click', () => this.showDeclarationFlow());
+        document.getElementById('navRecycleBtn')?.addEventListener('click', () => this.showDeclarationFlow());
     },
 
     showDeclarationFlow() {
@@ -18,13 +18,15 @@ const Recyclables = {
             <form id="recycleForm">
                 <div class="form-group">
                     <label>Capture Image *</label>
-                    <div id="recycleImagePreview" style="width: 100%; height: 200px; background: rgba(0,0,0,0.2); border: 1px dashed var(--border-glass); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative; border: 2px solid transparent;">
+                    <div id="recycleImagePreview" style="width: 100%; height: 200px; background: var(--bg-subtle); border: 2px dashed var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; position: relative;">
                         <span style="color: var(--text-muted); font-size: 14px;">No photo captured</span>
                     </div>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button type="button" class="btn btn-secondary" id="btnCaptureRecycle" style="flex: 1; border-color: var(--primary); color: var(--primary);">📷 Take Photo</button>
+                        <button type="button" class="btn btn-secondary" id="btnCaptureRecycle" style="flex: 1;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Take Photo
+                        </button>
                         <input type="file" id="recycleImage" accept="image/*" style="display: none;">
-                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.5rem;" onclick="document.getElementById('recycleImage').click()">📁 Gallery</button>
+                        <button type="button" class="btn btn-secondary" style="font-size: 12px; padding: 0 0.75rem;" onclick="document.getElementById('recycleImage').click()">Gallery</button>
                     </div>
                 </div>
 
@@ -38,7 +40,7 @@ const Recyclables = {
 
                 <div class="form-group">
                     <label>Category</label>
-                    <select id="recycleCategory" style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass); border-radius: 12px; color: white;">
+                    <select id="recycleCategory" class="form-control">
                         <option value="Plastic">Plastic</option>
                         <option value="Metal">Metal</option>
                         <option value="Paper">Paper</option>
@@ -77,7 +79,7 @@ const Recyclables = {
                 preview.innerHTML = `<img src="${data.dataURL}" style="width: 100%; height: 100%; object-fit: cover;">`;
                 preview.style.borderColor = 'var(--primary)';
                 this.analyzeImage(data.blob);
-            }, "Declare Recyclable 📷");
+            }, "Capture Item");
         });
 
         // Gallery Sync

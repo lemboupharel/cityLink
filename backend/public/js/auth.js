@@ -40,7 +40,7 @@ const AUTH = {
                 errorBox.style.display = 'block';
             }
         } catch (err) {
-            errorBox.textContent = 'Connection error. Try again.';
+            errorBox.textContent = err.message || 'Connection error. Try again.';
             errorBox.style.display = 'block';
         } finally {
             submitBtn.disabled = false;
@@ -83,7 +83,7 @@ const AUTH = {
                 errorBox.style.display = 'block';
             }
         } catch (err) {
-            errorBox.textContent = 'Connection error. Try again.';
+            errorBox.textContent = err.message || 'Connection error. Try again.';
             errorBox.style.display = 'block';
         } finally {
             submitBtn.disabled = false;

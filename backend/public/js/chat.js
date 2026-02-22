@@ -52,9 +52,9 @@ const AIChat = {
         try {
             const data = await API.aiChat(text);
             loadingMsg.remove();
-            this.addMessage(data.reply, 'ai');
+            this.addMessage(data?.reply || data?.message || 'I received your message but couldn\'t generate a response.', 'ai');
         } catch (err) {
-            loadingMsg.textContent = "Sorry, I'm having trouble connecting right now. 🔌";
+            loadingMsg.textContent = "Sorry, I'm having trouble connecting right now. Please check your internet.";
         }
     },
 

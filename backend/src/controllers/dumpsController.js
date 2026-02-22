@@ -237,6 +237,9 @@ const getDumps = async (req, res, next) => {
         if (status) {
             query += ` AND status = $4`;
             params.push(status);
+        } else {
+            // By default, don't show resolved dumps
+            query += ` AND status != 'resolved'`;
         }
 
         query += ` ORDER BY distance`;
@@ -270,6 +273,9 @@ const getAllDumps = async (req, res, next) => {
         if (status) {
             query += ` WHERE status = $1`;
             params.push(status);
+        } else {
+            // By default, don't show resolved dumps
+            query += ` WHERE status != 'resolved'`;
         }
 
         query += ` ORDER BY created_at DESC LIMIT 1000`;
@@ -285,10 +291,68 @@ const getAllDumps = async (req, res, next) => {
     }
 };
 
+/**
+ * Resolve a dump (marked by sanitation service)
+ */
+const resolveDump = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+        const dumpId = parseInt(id);
+
+        const result = await prisma.$queryRaw`
+            UPDATE dumps 
+            SET status = 'resolved'
+            WHERE id = ${dumpId}
+            RETURNING id, user_id, ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude,
+                      image_url, waste_type, confidence, status, created_at
+        `;
+
+        if (result.length === 0) {
+            return res.status(404).json({ error: 'Dump not found.' });
+        }
+
+        res.json({
+            message: 'Dump marked as resolved',
+            dump: result[0]
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * Bulk resolve dumps
+ */
+const bulkResolveDumps = async (req, res, next) => {
+    try {
+        const { ids } = req.body; // Array of IDs
+
+        if (!Array.isArray(ids) || ids.length === 0) {
+            return res.status(400).json({ error: 'Array of dump IDs is required.' });
+        }
+
+        const result = await prisma.dump.updateMany({
+            where: {
+                id: { in: ids.map(id => parseInt(id)) }
+            },
+            data: { status: 'resolved' }
+        });
+
+        res.json({
+            message: `${result.count} dumps resolved.`,
+            count: result.count
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     reportDump,
     verifyDump,
     getDumps,
     getAllDumps,
+    resolveDump,
+    bulkResolveDumps,
     upload
 };

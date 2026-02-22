@@ -1,24 +1,4 @@
-:root {
-    /* Colors */
-    --primary: #0084ff;
-    --primary-dark: #0056b3;
-    --secondary: #10b981;
-    --accent: #f59e0b;
-    --danger: #ef4444;
-    --success: #10b981;
-
-    /* Neutral */
-    --bg-dark: #0f172a;
-    --bg-surface: #1e293b;
-    --text-white: #ffffff;
-    --text-muted: #94a3b8;
-    --border-glass: rgba(255, 255, 255, 0.1);
-
-    /* Typography */
-    --font-size-base: 16px;
-    --font-size-sm: 14px;
-    --font-size-lg: 18px;
-}
+/* === Base Styles — uses design-system.css tokens === */
 
 * {
     margin: 0;
@@ -33,12 +13,25 @@ body {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: var(--font-size-base);
-    background-color: var(--bg-dark);
-    color: var(--text-white);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     line-height: 1.5;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
 }
 
 img {
@@ -46,7 +39,7 @@ img {
 }
 
 a {
-    color: var(--primary);
+    color: var(--color-primary);
     text-decoration: none;
 }
 
@@ -54,6 +47,6 @@ button,
 input,
 select,
 textarea {
-    font-family: inherit;
-    font-size: inherit;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
 }
