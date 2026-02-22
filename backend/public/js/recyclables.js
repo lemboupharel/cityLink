@@ -117,6 +117,12 @@ const Recyclables = {
                 wasteText.textContent = `Detected: ${data.waste_type} (${(data.confidence * 100).toFixed(0)}%)`;
                 wasteText.style.color = 'var(--secondary)';
 
+                // Show annotated image in preview if available
+                if (data.image_base64) {
+                    const preview = document.getElementById('recycleImagePreview');
+                    preview.innerHTML = `<img src="${data.image_base64}" style="width: 100%; height: 100%; object-fit: cover;">`;
+                }
+
                 // Auto-select category if it matches our options
                 const type = data.waste_type.toLowerCase();
                 if (type.includes('plastic')) categorySelect.value = 'Plastic';

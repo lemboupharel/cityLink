@@ -86,13 +86,6 @@ const reportDump = async (req, res, next) => {
             if (aiResponse.data) {
                 wasteType = aiResponse.data.waste_type || 'unknown';
                 confidence = aiResponse.data.confidence || 0;
-
-                // Save annotated image if available
-                if (aiResponse.data.image_base64) {
-                    const base64Data = aiResponse.data.image_base64.replace(/^data:image\/\w+;base64,/, "");
-                    fs.writeFileSync(imageFile.path, Buffer.from(base64Data, 'base64'));
-                    console.log(`[Dumps] AI Annotated image saved: ${imageFile.filename}`);
-                }
             }
         } catch (aiError) {
             console.warn('[Dumps] AI classification failed or timed out:', aiError.message);

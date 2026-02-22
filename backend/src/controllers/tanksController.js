@@ -74,10 +74,8 @@ const reportTank = async (req, res, next) => {
                 timeout: 10000
             });
 
-            if (aiResponse.data && aiResponse.data.image_base64) {
-                const base64Data = aiResponse.data.image_base64.replace(/^data:image\/\w+;base64,/, "");
-                fs.writeFileSync(imageFile.path, Buffer.from(base64Data, 'base64'));
-                console.log(`[Tanks] AI Annotated image saved: ${imageFile.filename}`);
+            if (aiResponse.data) {
+                console.log(`[Tanks] AI classified tank: ${aiResponse.data.waste_type || 'unknown'}`);
             }
         } catch (aiError) {
             console.warn('[Tanks] AI Annotation failed, using original image:', aiError.message);

@@ -92,6 +92,7 @@ const AIScan = {
     },
 
     showResult(imageSrc, data) {
+        this.close(); // Close camera and container immediately
         this.cache.scanningLine.style.display = 'none';
 
         const html = `
