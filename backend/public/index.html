@@ -23,6 +23,18 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
+
+    <!-- Instant Redirect if not logged in -->
+    <script>
+        (function () {
+            const token = localStorage.getItem('citylink_token');
+            const path = window.location.pathname;
+            const isAuthPage = path.includes('login.html') || path.includes('register.html');
+            if (!token && !isAuthPage) {
+                window.location.href = '/login.html';
+            }
+        })();
+    </script>
     <style>
         #map {
             width: 100%;

@@ -137,6 +137,9 @@ class _WebviewScreenState extends State<WebviewScreen> {
                   safeBrowsingEnabled: true,
                   mixedContentMode: MixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
                   preferredContentMode: UserPreferredContentMode.MOBILE,
+                  javaScriptCanOpenWindowsAutomatically: true,
+                  supportMultipleWindows: false,
+                  userAgent: "CityLinkMobileApp/1.0",
                 ),
                 pullToRefreshController: pullToRefreshController,
                 onWebViewCreated: (controller) {

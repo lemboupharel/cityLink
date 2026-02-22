@@ -101,7 +101,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (registerForm) registerForm.addEventListener('submit', (e) => AUTH.handleRegister(e));
 });
 
-// Auto-redirect if not logged in (except on login/register)
-if (!AUTH.isAuthenticated() && !window.location.pathname.includes('login.html') && !window.location.pathname.includes('register.html')) {
-    window.location.href = 'login.html';
-}
+// Note: Redirection is now handled instantly in the <head> of each HTML file.
