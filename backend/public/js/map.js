@@ -20,7 +20,10 @@ const MapEngine = {
             attributionControl: false
         }).setView([3.8480, 11.5021], 13); // Yaoundé Default
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(this.map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            crossOrigin: true
+        }).addTo(this.map);
 
         // Relocate zoom control
         L.control.zoom({ position: 'bottomright' }).addTo(this.map);

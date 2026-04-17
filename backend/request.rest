@@ -1,0 +1,66 @@
+@baseUrl = https://pharel.duckdns.org/api
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJ1c2VybmFtZSI6IjIzNzY1NDEyMTg2NyIsInJvbGUiOiJjaXRpemVuIiwiaWF0IjoxNzcxNzQwNTE2LCJleHAiOjI0MDI4OTI1MTZ9.sON-A-mX7pwSHlUYQwC-SMoAQVxgd9rcgEP5IXeM4qk
+
+### 1. Login (To get your token manually)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "237654121867",
+    "pin": "1234"
+}
+
+### 2. Report Illegal Dump
+# This uses multipart/form-data to send both coordinates and an image.
+# Relative path to image works if you open the backend folder in VS Code.
+POST {{baseUrl}}/dumps
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8594
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5208
+------WebKitFormBoundary7MA4YWxkTrZu0:
+Content-Disposition: form-data; name="description"
+
+Illegal dump spotted.
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="dump1.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/send.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 3. Report Full Tank
+# Reports a specific bin/tank as full or overflowing.
+POST {{baseUrl}}/tanks
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="latitude"
+
+3.8500
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="longitude"
+
+11.5050
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="tank_type"
+
+general
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="fill_level"
+
+Full
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="tank.jpg"
+Content-Type: image/jpeg
+
+< ./public/img/test_full_tank.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--

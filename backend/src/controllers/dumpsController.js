@@ -86,6 +86,7 @@ const reportDump = async (req, res, next) => {
             if (aiResponse.data) {
                 wasteType = aiResponse.data.waste_type || 'unknown';
                 confidence = aiResponse.data.confidence || 0;
+                // Note: We intentionally DO NOT overwrite the original image with annotations for reports
             }
         } catch (aiError) {
             console.warn('[Dumps] AI classification failed or timed out:', aiError.message);

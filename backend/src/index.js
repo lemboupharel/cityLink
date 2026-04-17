@@ -33,7 +33,8 @@ app.use(helmet({
             "connect-src": ["'self'", "https://*.tile.openstreetmap.org", "https://unpkg.com"]
         }
     },
-    crossOriginEmbedderPolicy: false // Allow loading cross-origin resources like OSM tiles
+    crossOriginEmbedderPolicy: false, // Allow loading cross-origin resources like OSM tiles
+    referrerPolicy: { policy: "no-referrer-when-downgrade" }
 }));
 
 // CORS configuration
