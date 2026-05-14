@@ -1,4 +1,4 @@
-@baseUrl = https://pharel.duckdns.org/api
+@baseUrl = http://localhost:3000/api
 @authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJ1c2VybmFtZSI6IjIzNzY1NDEyMTg2NyIsInJvbGUiOiJjaXRpemVuIiwiaWF0IjoxNzcxNzQwNTE2LCJleHAiOjI0MDI4OTI1MTZ9.sON-A-mX7pwSHlUYQwC-SMoAQVxgd9rcgEP5IXeM4qk
 
 ### 1. Login (To get your token manually)
@@ -6,7 +6,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "username": "237654121867",
+    "username": "237650000000",
     "pin": "1234"
 }
 
@@ -17,20 +17,20 @@ POST {{baseUrl}}/dumps
 Authorization: Bearer {{authToken}}
 Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
+------https://technipolesupvalor.cm/WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="latitude"
 
-3.8594
+3.9085
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="longitude"
 
-11.5208
+11.5188
 ------WebKitFormBoundary7MA4YWxkTrZu0:
 Content-Disposition: form-data; name="description"
 
-Illegal dump spotted.
+Illegal spotted dumps here in town.
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="image"; filename="dump1.jpg"
+Content-Disposition: form-data; name="image"; filename="dump2.jpg"
 Content-Type: image/jpeg
 
 < ./public/img/send.jpg
@@ -45,11 +45,11 @@ Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0g
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="latitude"
 
-3.8500
+3.9085
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="longitude"
 
-11.5050
+11.5188
 ------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Disposition: form-data; name="tank_type"
 
@@ -62,5 +62,5 @@ Full
 Content-Disposition: form-data; name="image"; filename="tank.jpg"
 Content-Type: image/jpeg
 
-< ./public/img/test_full_tank.jpg
+< ./public/img/send.jpg
 ------WebKitFormBoundary7MA4YWxkTrZu0gW--
